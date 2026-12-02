@@ -1,0 +1,13 @@
+services:
+  churn-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: churn-prediction-api
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_PATH=/app/models/churn_pipeline.joblib
+      - LOG_LEVEL=info
+    restart: unless-stopped
+
